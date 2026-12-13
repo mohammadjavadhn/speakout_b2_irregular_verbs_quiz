@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Speakout B2 - Irregular Verbs Quiz | Teacher Hassani-Nejad</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-glow: #1e293b;
+      --card: #1e293b;
+      --card-inner: #0f172a;
+      --border: #334155;
+      --border-light: #475569;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-light: #60a5fa;
+      --sky: #38bdf8;
+      --emerald: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --telegram: #229ED9;
+      --key-bg: #334155;
+      --key-active: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 50% 0%, var(--bg-glow) 0%, var(--bg-dark) 68%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px 12px 28px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body.exam-active {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--sky);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .author-sub {
+      font-size: 0.88rem;
+      color: var(--blue-light);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* Form Controls */
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 7px;
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--card-inner);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 1rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+    }
+
+    .count-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .count-btn {
+      background: var(--card-inner);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 11px 6px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .count-btn.selected {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: var(--blue);
+      color: var(--text-main);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
+    }
+
+    /* Notices & Rules */
+    .attempt-banner {
+      display: none;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .rules-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 14px;
+      margin-bottom: 18px;
+    }
+
+    .rules-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--sky);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rules-list {
+      list-style: none;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rules-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .rules-list li::before {
+      content: "•";
+      color: var(--blue-light);
+      font-weight: 900;
+      position: absolute;
+      left: 2px;
+    }
+
+    .rules-list strong {
+      color: var(--text-main);
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-telegram {
+      background: var(--telegram);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(34, 158, 217, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--card-inner);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-light);
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Quiz Top Bar */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .meta-badge {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 9px;
+      color: var(--text-muted);
+    }
+
+    .meta-badge strong {
+      color: var(--text-main);
+    }
+
+    .meta-badge.warn {
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+    }
+
+    .meta-badge.danger {
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #fca5a5;
+    }
+
+    .timer-badge {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--sky);
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-badge.urgent {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+      animation: pulse 0.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--card-inner);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--sky) 100%);
+      transition: width 0.25s ease;
+    }
+
+    .timer-bar-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--emerald);
+      transition: width 0.2s linear, background-color 0.2s ease;
+    }
+
+    /* Verb Prompt */
+    .prompt-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .prompt-caption {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .base-verb {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      color: var(--text-main);
+    }
+
+    /* Custom Zero-Suggestion Answer Fields */
+    .answer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .custom-field-wrap {
+      background: var(--card-inner);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .custom-field-wrap.focused {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .custom-field-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .custom-field-wrap.focused .custom-field-title {
+      color: var(--sky);
+    }
+
+    .custom-field-display {
+      min-height: 28px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      word-break: break-word;
+    }
+
+    .placeholder-txt {
+      color: #475569;
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background: var(--sky);
+      margin-left: 2px;
+      animation: blink 1s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      to { visibility: hidden; }
+    }
+
+    /* Feedback Strip */
+    .feedback-strip {
+      min-height: 28px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-radius: 9px;
+      padding: 5px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .feedback-strip.show {
+      opacity: 1;
+    }
+
+    .feedback-strip.neutral {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .feedback-strip.ok {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .feedback-strip.bad {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    /* Built-in Wordle-Style QWERTY Keyboard */
+    .keyboard {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .kb-key {
+      flex: 1;
+      height: 44px;
+      background: var(--key-bg);
+      color: var(--text-main);
+      border: 1px solid #475569;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.75);
+      transition: background-color 0.08s, transform 0.06s;
+    }
+
+    .kb-key:active,
+    .kb-key.pressed {
+      background: var(--blue);
+      border-color: var(--blue-light);
+      transform: translateY(1px);
+    }
+
+    .kb-key.wide {
+      flex: 1.55;
+      font-size: 0.82rem;
+    }
+
+    .kb-key.action-switch {
+      flex: 1.5;
+      background: #1e3a5f;
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--sky);
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+    }
+
+    .kb-key.action-space {
+      flex: 1.6;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .kb-key.action-submit {
+      flex: 1.9;
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+      border-color: var(--blue-light);
+      color: #ffffff;
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+    }
+
+    .kb-key.action-del {
+      flex: 1.45;
+      background: #3f2836;
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 1rem;
+    }
+
+    .kb-hint {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Dynamic Watermark Overlay */
+    #watermarkLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      display: none;
+      overflow: hidden;
+      opacity: 0.075;
+    }
+
+    #watermarkLayer.active {
+      display: block;
+    }
+
+    .wm-grid {
+      position: absolute;
+      inset: -40%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px 28px;
+      transform: rotate(-24deg);
+      align-content: center;
+    }
+
+    .wm-item {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      white-space: nowrap;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    /* Privacy Blur & Proctoring Shield */
+    #privacyShield {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #privacyShield.active {
+      display: flex;
+    }
+
+    .shield-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1.5px solid var(--amber);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .shield-icon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .shield-card h2 {
+      font-size: 1.2rem;
+      color: #fcd34d;
+      margin-bottom: 8px;
+    }
+
+    .shield-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Result Screen */
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .integrity-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .integrity-pill.clean {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #34d399;
+    }
+
+    .integrity-pill.flagged {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .score-hero {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .score-pct {
+      font-size: 1rem;
+      color: var(--sky);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .verify-box {
+      background: var(--card-inner);
+      border: 1px dashed var(--border-light);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .verify-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .verify-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--sky);
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-tile {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 11px;
+    }
+
+    .stat-k {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-v {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .canvas-preview-wrap {
+      margin: 12px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b1220;
+    }
+
+    #receiptCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .review-box {
+      margin-top: 14px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 240px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      font-size: 0.82rem;
+    }
+
+    .review-item:last-child {
+      border-bottom: none;
+    }
+
+    .strict-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .sync-status {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      z-index: 2;
+    }
+
+    footer strong {
+      color: var(--blue-light);
+    }
+
+    @media (max-width: 400px) {
+      .card { padding: 16px 12px; }
+      .kb-key { height: 42px; font-size: 0.88rem; }
+      .base-verb { font-size: 1.75rem; }
+      .count-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div id="watermarkLayer" aria-hidden="true">
+    <div class="wm-grid" id="wmGrid"></div>
+  </div>
+
+  <div id="privacyShield" role="dialog" aria-modal="true">
+    <div class="shield-card">
+      <div class="shield-icon">🛡️</div>
+      <h2 id="shieldTitle">Proctoring Warning</h2>
+      <p id="shieldMsg">Leaving the quiz screen or exiting fullscreen is not permitted.</p>
+      <button type="button" class="btn btn-primary" id="resumeExamBtn">Return to Exam</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="header">
+      <div class="level-pill">Speakout B2 - Irregular Verbs</div>
+      <h1>Irregular Verbs Quiz</h1>
+      <div class="author-sub">By Teacher Hassani-Nejad</div>
+    </header>
+
+    <main class="card">
+      <!-- START SCREEN -->
+      <section id="startScreen" class="screen active">
+        <div id="attemptBanner" class="attempt-banner"></div>
+        <div id="startError" class="error-msg"></div>
+
+        <div class="field-group">
+          <label class="field-label" for="studentNameInput">Student Full Name</label>
+          <input
+            type="text"
+            id="studentNameInput"
+            class="text-input"
+            placeholder="e.g., Ali Rezaei"
+            maxlength="60"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field-group" id="pinFieldGroup" style="display:none;">
+          <label class="field-label" for="classPinInput">Class Access PIN</label>
+          <input
+            type="text"
+            id="classPinInput"
+            class="text-input"
+            placeholder="Enter class PIN from teacher"
+            maxlength="24"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Number of Verbs</span>
+          <div class="count-grid" id="countGrid">
+            <button type="button" class="count-btn" data-count="15">15</button>
+            <button type="button" class="count-btn selected" data-count="25">25</button>
+            <button type="button" class="count-btn" data-count="40">40</button>
+            <button type="button" class="count-btn" data-count="78">All 78</button>
+          </div>
+        </div>
+
+        <div class="rules-box">
+          <div class="rules-title">🔒 Exam Rules &amp; Anti-Cheat Protection</div>
+          <ul class="rules-list">
+            <li><strong>40 seconds per verb</strong> — type both Past Simple and Past Participle before time runs out.</li>
+            <li><strong>Zero-suggestion custom keyboard</strong> — system predictive keyboards are disabled on mobile; desktop physical keyboards work normally.</li>
+            <li><strong>Fullscreen &amp; Focus Lock</strong> — switching tabs, leaving the app, using split-screen, or exiting fullscreen logs a warning and tracks away time.</li>
+            <li><strong>2-Strike Termination</strong> — reaching 2 security warnings immediately ends the exam and flags the receipt.</li>
+            <li><strong>Official Verification Receipt</strong> — your attempt number, timing, and SHA-256 code are stamped on your PNG card for Telegram submission.</li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="startQuizBtn">Start Proctored Exam</button>
+      </section>
+
+      <!-- QUIZ SCREEN -->
+      <section id="quizScreen" class="screen">
+        <div class="quiz-meta">
+          <div class="meta-badge">Verb <strong id="qCounter">1 / 25</strong></div>
+          <div class="meta-badge" id="warnBadge">Warnings: <strong id="warnCount">0/2</strong></div>
+          <div class="timer-badge" id="timerBadge">40s</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="timer-bar-track">
+          <div class="timer-bar-fill" id="timerBarFill"></div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-caption">Base Verb (Speakout B2)</div>
+          <div class="base-verb" id="baseVerbDisplay">---</div>
+        </div>
+
+        <div class="answer-grid">
+          <div class="custom-field-wrap focused" id="pastFieldWrap" data-field="past" tabindex="0">
+            <div class="custom-field-title">
+              <span>Past Simple</span>
+              <span>V2</span>
+            </div>
+            <div class="custom-field-display" id="pastFieldDisplay"></div>
+          </div>
+
+          <div class="custom-field-wrap" id="partFieldWrap" data-field="part" tabindex="0">
+            <div class="custom-field-title">
+              <span>Past Participle</span>
+              <span>V3</span>
+            </div>
+            <div class="custom-field-display" id="partFieldDisplay"></div>
+          </div>
+        </div>
+
+        <div id="feedbackStrip" class="feedback-strip"></div>
+
+        <div class="keyboard" id="virtualKeyboard" aria-label="On-screen exam keyboard">
+          <div class="kb-row">
+            <button type="button" class="kb-key" data-key="q">Q</button>
+            <button type="button" class="kb-key" data-key="w">W</button>
+            <button type="button" class="kb-key" data-key="e">E</button>
+            <button type="button" class="kb-key" data-key="r">R</button>
+            <button type="button" class="kb-key" data-key="t">T</button>
+            <button type="button" class="kb-key" data-key="y">Y</button>
+            <button type="button" class="kb-key" data-key="u">U</button>
+            <button type="button" class="kb-key" data-key="i">I</button>
+            <button type="button" class="kb-key" data-key="o">O</button>
+            <button type="button" class="kb-key" data-key="p">P</button>
+          </div>
+          <div class="kb-row">
+            <button type="button" class="kb-key" data-key="a">A</button>
+            <button type="button" class="kb-key" data-key="s">S</button>
+            <button type="button" class="kb-key" data-key="d">D</button>
+            <button type="button" class="kb-key" data-key="f">F</button>
+            <button type="button" class="kb-key" data-key="g">G</button>
+            <button type="button" class="kb-key" data-key="h">H</button>
+            <button type="button" class="kb-key" data-key="j">J</button>
+            <button type="button" class="kb-key" data-key="k">K</button>
+            <button type="button" class="kb-key" data-key="l">L</button>
+          </div>
+          <div class="kb-row">
+            <button type="button" class="kb-key" data-key="z">Z</button>
+            <button type="button" class="kb-key" data-key="x">X</button>
+            <button type="button" class="kb-key" data-key="c">C</button>
+            <button type="button" class="kb-key" data-key="v">V</button>
+            <button type="button" class="kb-key" data-key="b">B</button>
+            <button type="button" class="kb-key" data-key="n">N</button>
+            <button type="button" class="kb-key" data-key="m">M</button>
+            <button type="button" class="kb-key action-del" data-action="backspace">⌫</button>
+          </div>
+          <div class="kb-row">
+            <button type="button" class="kb-key action-switch" data-action="switch">NEXT FIELD ⇄</button>
+            <button type="button" class="kb-key action-space" data-key=" ">SPACE</button>
+            <button type="button" class="kb-key action-submit" data-action="submit">SUBMIT ↵</button>
+          </div>
+        </div>
+        <div class="kb-hint">Tap keys above or use your PC keyboard (Tab to switch, Enter to submit)</div>
+      </section>
+
+      <!-- RESULT SCREEN -->
+      <section id="resultScreen" class="screen">
+        <div class="receipt-header">
+          <div id="integrityPill" class="integrity-pill clean">VERIFIED CLEAN</div>
+          <div class="score-hero" id="finalScoreText">0 / 25</div>
+          <div class="score-pct" id="finalPctText">0% Accuracy</div>
+        </div>
+
+        <div class="verify-box">
+          <div class="verify-label">SHA-256 Verification Code</div>
+          <div class="verify-code" id="verifyCodeText">#HN-000000</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <div class="stat-k">Student</div>
+            <div class="stat-v" id="resName">-</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-k">Attempt</div>
+            <div class="stat-v" id="resAttempt">#1</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-k">Warnings / Away</div>
+            <div class="stat-v" id="resSecurity">0 / 0s</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-k">Avg Speed</div>
+            <div class="stat-v" id="resSpeed">0.0s / verb</div>
+          </div>
+        </div>
+
+        <div class="canvas-preview-wrap">
+          <canvas id="receiptCanvas"></canvas>
+        </div>
+
+        <div class="btn-stack">
+          <button type="button" class="btn btn-telegram" id="sharePngTelegramBtn">
+            ✈️ Share PNG Receipt to Telegram
+          </button>
+          <button type="button" class="btn btn-secondary" id="shareTextTelegramBtn">
+            💬 Share Text Summary via Telegram
+          </button>
+          <button type="button" class="btn btn-secondary" id="downloadPngBtn">
+            ⬇️ Download PNG Result Card
+          </button>
+          <button type="button" class="btn btn-secondary" id="retakeBtn">
+            🔄 Start New Attempt
+          </button>
+        </div>
+
+        <div id="reviewBox" class="review-box"></div>
+        <p id="strictNote" class="strict-note"></p>
+        <p id="syncStatus" class="sync-status"></p>
+      </section>
+    </main>
+
+    <footer>
+      Designed &amp; Authored by <strong>Teacher Hassani-Nejad</strong>
+    </footer>
+  </div>
+
+  <script>
+    /* =====================================================================
+     * TEACHER CONFIGURATION (Edit optional settings below before deploying)
+     * ===================================================================== */
+    const TEACHER_CONFIG = {
+      courseLabel: "Speakout B2",
+      quizTitle: "Speakout B2 Irregular Verbs Quiz",
+      authorName: "Teacher Hassani-Nejad",
+      storageKey: "hn_irreg_speakout_b2_v1",
+      classPin: "",              // Optional class PIN (e.g., "B22026"); leave "" to disable
+      strictExamMode: true,      // true = hides answer key to prevent leaks; false = practice review
+      secondsPerVerb: 40,        // 40 seconds per verb
+      maxWarnings: 2,            // Terminates exam at 2 security warnings
+      googleSheetsWebhookUrl: "",// Optional Google Apps Script Web App URL for silent logging
+      telegramBotToken: "",      // Optional Telegram Bot Token for silent teacher alert
+      telegramChatId: ""         // Optional Teacher Telegram Chat ID
+    };
+
+    (function () {
+      "use strict";
+
+      /* Obfuscated exact 78-verb dataset from Speakout 3rd Edition B2 (p. 175) */
+      const _ENC = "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";
+      const _KEY = "HassaniNejadB2";
+
+      function decodeDataset() {
+        const bin = atob(_ENC);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i) ^ _KEY.charCodeAt(i % _KEY.length);
+        }
+        const text = new TextDecoder().decode(bytes);
+        return JSON.parse(text);
+      }
+
+      const VERB_BANK = decodeDataset();
+
+      /* ===================================================================
+       * PERSISTENT DUAL-STORAGE ATTEMPT COUNTER (localStorage + IndexedDB)
+       * =================================================================== */
+      const IDB_NAME = "HN_Quiz_Integrity_DB";
+      const IDB_STORE = "attempts";
+
+      function openAttemptDB() {
+        return new Promise((resolve) => {
+          if (!window.indexedDB) return resolve(null);
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function getAttemptCount() {
+        let lsVal = 0;
+        try {
+          lsVal = parseInt(localStorage.getItem(TEACHER_CONFIG.storageKey) || "0", 10) || 0;
+        } catch (_) {}
+
+        let idbVal = 0;
+        const db = await openAttemptDB();
+        if (db) {
+          idbVal = await new Promise((resolve) => {
+            try {
+              const tx = db.transaction(IDB_STORE, "readonly");
+              const req = tx.objectStore(IDB_STORE).get(TEACHER_CONFIG.storageKey);
+              req.onsuccess = () => resolve(parseInt(req.result || "0", 10) || 0);
+              req.onerror = () => resolve(0);
+            } catch (_) {
+              resolve(0);
+            }
+          });
+          db.close();
+        }
+        return Math.max(lsVal, idbVal);
+      }
+
+      async function saveAttemptCount(val) {
+        try {
+          localStorage.setItem(TEACHER_CONFIG.storageKey, String(val));
+        } catch (_) {}
+
+        const db = await openAttemptDB();
+        if (db) {
+          await new Promise((resolve) => {
+            try {
+              const tx = db.transaction(IDB_STORE, "readwrite");
+              tx.objectStore(IDB_STORE).put(val, TEACHER_CONFIG.storageKey);
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+            } catch (_) {
+              resolve();
+            }
+          });
+          db.close();
+        }
+      }
+
+      /* ===================================================================
+       * CRYPTOGRAPHIC SHA-256 VERIFICATION CODE (#HN-XXXXXX)
+       * =================================================================== */
+      function fallbackHash(str) {
+        let h1 = 0xdeadbeef ^ str.length;
+        let h2 = 0x41c6ce57 ^ str.length;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        const combined = ((h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0"));
+        return "#HN-" + combined.slice(0, 6).toUpperCase();
+      }
+
+      async function computeVerifyCode(seed) {
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const data = new TextEncoder().encode(seed);
+            const buf = await crypto.subtle.digest("SHA-256", data);
+            const hex = Array.from(new Uint8Array(buf))
+              .map((b) => b.toString(16).padStart(2, "0"))
+              .join("");
+            return "#HN-" + hex.slice(0, 6).toUpperCase();
+          }
+        } catch (_) {}
+        return fallbackHash(seed);
+      }
+
+      /* ===================================================================
+       * STATE & DOM REFERENCES
+       * =================================================================== */
+      const $ = (id) => document.getElementById(id);
+
+      const startScreen = $("startScreen");
+      const quizScreen = $("quizScreen");
+      const resultScreen = $("resultScreen");
+      const attemptBanner = $("attemptBanner");
+      const startError = $("startError");
+      const studentNameInput = $("studentNameInput");
+      const pinFieldGroup = $("pinFieldGroup");
+      const classPinInput = $("classPinInput");
+      const countGrid = $("countGrid");
+      const startQuizBtn = $("startQuizBtn");
+
+      const qCounter = $("qCounter");
+      const warnBadge = $("warnBadge");
+      const warnCountEl = $("warnCount");
+      const timerBadge = $("timerBadge");
+      const progressFill = $("progressFill");
+      const timerBarFill = $("timerBarFill");
+      const baseVerbDisplay = $("baseVerbDisplay");
+      const pastFieldWrap = $("pastFieldWrap");
+      const partFieldWrap = $("partFieldWrap");
+      const pastFieldDisplay = $("pastFieldDisplay");
+      const partFieldDisplay = $("partFieldDisplay");
+      const feedbackStrip = $("feedbackStrip");
+      const virtualKeyboard = $("virtualKeyboard");
+
+      const watermarkLayer = $("watermarkLayer");
+      const wmGrid = $("wmGrid");
+      const privacyShield = $("privacyShield");
+      const shieldTitle = $("shieldTitle");
+      const shieldMsg = $("shieldMsg");
+      const resumeExamBtn = $("resumeExamBtn");
+
+      const integrityPill = $("integrityPill");
+      const finalScoreText = $("finalScoreText");
+      const finalPctText = $("finalPctText");
+      const verifyCodeText = $("verifyCodeText");
+      const resName = $("resName");
+      const resAttempt = $("resAttempt");
+      const resSecurity = $("resSecurity");
+      const resSpeed = $("resSpeed");
+      const receiptCanvas = $("receiptCanvas");
+      const sharePngTelegramBtn = $("sharePngTelegramBtn");
+      const shareTextTelegramBtn = $("shareTextTelegramBtn");
+      const downloadPngBtn = $("downloadPngBtn");
+      const retakeBtn = $("retakeBtn");
+      const reviewBox = $("reviewBox");
+      const strictNote = $("strictNote");
+      const syncStatus = $("syncStatus");
+
+      const state = {
+        selectedCount: 25,
+        studentName: "",
+        attemptNumber: 1,
+        questions: [],
+        index: 0,
+        score: 0,
+        activeField: "past", // "past" | "part"
+        pastVal: "",
+        partVal: "",
+        isRunning: false,
+        isLockedTransition: false,
+        questionStartMs: 0,
+        remainingMs: TEACHER_CONFIG.secondsPerVerb * 1000,
+        timerInterval: null,
+        totalResponseSec: 0,
+        answeredCount: 0,
+        warnings: 0,
+        awayMs: 0,
+        awayStartMs: null,
+        lastViolationMs: 0,
+        violationReasons: [],
+        terminatedReason: "",
+        initialInnerW: 0,
+        initialInnerH: 0,
+        fullscreenSupported: false,
+        records: [],
+        lastResultSummary: null
+      };
+
+      /* ===================================================================
+       * INITIALIZATION
+       * =================================================================== */
+      async function initStartScreen() {
+        if (TEACHER_CONFIG.classPin) {
+          pinFieldGroup.style.display = "block";
+        }
+        const prev = await getAttemptCount();
+        if (prev > 0) {
+          attemptBanner.style.display = "block";
+          attemptBanner.textContent =
+            "Notice: " + prev + " previous attempt" + (prev > 1 ? "s" : "") +
+            " detected on this browser. Your next run will be stamped as Attempt #" + (prev + 1) + ".";
+        } else {
+          attemptBanner.style.display = "none";
+        }
+      }
+
+      countGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".count-btn");
+        if (!btn) return;
+        countGrid.querySelectorAll(".count-btn").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.selectedCount = parseInt(btn.dataset.count, 10);
+      });
+
+      function showScreen(target) {
+        [startScreen, quizScreen, resultScreen].forEach((s) => s.classList.remove("active"));
+        target.classList.add("active");
+      }
+
+      function showStartError(msg) {
+        startError.textContent = msg;
+        startError.style.display = "block";
+      }
+
+      function hideStartError() {
+        startError.style.display = "none";
+      }
+
+      /* ===================================================================
+       * QUIZ START & SHUFFLE
+       * =================================================================== */
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i];
+          a[i] = a[j];
+          a[j] = t;
+        }
+        return a;
+      }
+
+      function buildWatermark(name) {
+        const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        const label = name + " • " + TEACHER_CONFIG.courseLabel + " • " + stamp;
+        wmGrid.innerHTML = "";
+        for (let i = 0; i < 24; i++) {
+          const div = document.createElement("div");
+          div.className = "wm-item";
+          div.textContent = label;
+          wmGrid.appendChild(div);
+        }
+        watermarkLayer.classList.add("active");
+      }
+
+      async function tryEnterFullscreen() {
+        const el = document.documentElement;
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (typeof req === "function") {
+          try {
+            await req.call(el);
+            state.fullscreenSupported = true;
+          } catch (_) {
+            state.fullscreenSupported = false;
+          }
+        }
+      }
+
+      function exitFullscreenSafely() {
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        } catch (_) {}
+      }
+
+      startQuizBtn.addEventListener("click", async () => {
+        hideStartError();
+        const name = studentNameInput.value.trim();
+        if (name.length < 2) {
+          showStartError("Please enter your full name before starting the exam.");
+          studentNameInput.focus();
+          return;
+        }
+
+        if (TEACHER_CONFIG.classPin) {
+          const enteredPin = classPinInput.value.trim();
+          if (enteredPin.toUpperCase() !== TEACHER_CONFIG.classPin.toUpperCase()) {
+            showStartError("Incorrect Class Access PIN. Please check with Teacher Hassani-Nejad.");
+            classPinInput.focus();
+            return;
+          }
+        }
+
+        const prevAttempts = await getAttemptCount();
+        state.attemptNumber = prevAttempts + 1;
+        await saveAttemptCount(state.attemptNumber);
+
+        state.studentName = name;
+        const totalQ = Math.min(state.selectedCount, VERB_BANK.length);
+        state.questions = shuffle(VERB_BANK).slice(0, totalQ);
+        state.index = 0;
+        state.score = 0;
+        state.activeField = "past";
+        state.pastVal = "";
+        state.partVal = "";
+        state.totalResponseSec = 0;
+        state.answeredCount = 0;
+        state.warnings = 0;
+        state.awayMs = 0;
+        state.awayStartMs = null;
+        state.lastViolationMs = 0;
+        state.violationReasons = [];
+        state.terminatedReason = "";
+        state.records = [];
+        state.isRunning = true;
+        state.isLockedTransition = false;
+
+        document.body.classList.add("exam-active");
+        buildWatermark(name);
+        await tryEnterFullscreen();
+
+        // Capture baseline viewport shortly after fullscreen settles
+        setTimeout(() => {
+          state.initialInnerW = window.innerWidth;
+          state.initialInnerH = window.innerHeight;
+        }, 450);
+
+        updateWarningUI();
+        showScreen(quizScreen);
+        loadQuestion();
+      });
+
+      /* ===================================================================
+       * QUESTION LOOP & TIMER (40 SECONDS PER VERB)
+       * =================================================================== */
+      function renderFields() {
+        pastFieldWrap.classList.toggle("focused", state.activeField === "past");
+        partFieldWrap.classList.toggle("focused", state.activeField === "part");
+
+        if (state.pastVal) {
+          pastFieldDisplay.innerHTML = escapeHtml(state.pastVal) + (state.activeField === "past" ? '<span class="caret"></span>' : "");
+        } else {
+          pastFieldDisplay.innerHTML = (state.activeField === "past" ? '<span class="caret"></span>' : "") + '<span class="placeholder-txt">type past simple</span>';
+        }
+
+        if (state.partVal) {
+          partFieldDisplay.innerHTML = escapeHtml(state.partVal) + (state.activeField === "part" ? '<span class="caret"></span>' : "");
+        } else {
+          partFieldDisplay.innerHTML = (state.activeField === "part" ? '<span class="caret"></span>' : "") + '<span class="placeholder-txt">type participle</span>';
+        }
+      }
+
+      function loadQuestion() {
+        if (!state.isRunning) return;
+        clearInterval(state.timerInterval);
+
+        const q = state.questions[state.index];
+        const total = state.questions.length;
+
+        qCounter.textContent = (state.index + 1) + " / " + total;
+        progressFill.style.width = ((state.index / total) * 100) + "%";
+        baseVerbDisplay.textContent = q[0];
+
+        state.pastVal = "";
+        state.partVal = "";
+        state.activeField = "past";
+        state.isLockedTransition = false;
+        feedbackStrip.className = "feedback-strip";
+        feedbackStrip.textContent = "";
+
+        renderFields();
+
+        state.questionStartMs = performance.now();
+        const limitMs = TEACHER_CONFIG.secondsPerVerb * 1000;
+        state.remainingMs = limitMs;
+        updateTimerUI(limitMs, limitMs);
+
+        state.timerInterval = setInterval(() => {
+          if (!state.isRunning || state.isLockedTransition) return;
+          const elapsed = performance.now() - state.questionStartMs;
+          const left = Math.max(0, limitMs - elapsed);
+          state.remainingMs = left;
+          updateTimerUI(left, limitMs);
+          if (left <= 0) {
+            submitCurrentAnswer(true);
+          }
+        }, 100);
+      }
+
+      function updateTimerUI(leftMs, limitMs) {
+        const sec = Math.ceil(leftMs / 1000);
+        timerBadge.textContent = sec + "s";
+        const pct = Math.max(0, (leftMs / limitMs) * 100);
+        timerBarFill.style.width = pct + "%";
+
+        if (sec <= 8) {
+          timerBadge.classList.add("urgent");
+          timerBarFill.style.backgroundColor = "#ef4444";
+        } else if (sec <= 16) {
+          timerBadge.classList.remove("urgent");
+          timerBarFill.style.backgroundColor = "#f59e0b";
+        } else {
+          timerBadge.classList.remove("urgent");
+          timerBarFill.style.backgroundColor = "#10b981";
+        }
+      }
+
+      function normalizeAnswer(str) {
+        return str.trim().toLowerCase().replace(/\s+/g, " ");
+      }
+
+      function submitCurrentAnswer(timedOut) {
+        if (!state.isRunning || state.isLockedTransition) return;
+
+        // If student hits submit on Past Simple with Participle empty (and not timed out), jump to Participle
+        if (!timedOut && state.activeField === "past" && state.partVal.trim() === "") {
+          state.activeField = "part";
+          renderFields();
+          return;
+        }
+
+        state.isLockedTransition = true;
+        clearInterval(state.timerInterval);
+
+        const q = state.questions[state.index];
+        const elapsedSec = Math.min(
+          TEACHER_CONFIG.secondsPerVerb,
+          (performance.now() - state.questionStartMs) / 1000
+        );
+        state.totalResponseSec += elapsedSec;
+        state.answeredCount += 1;
+
+        const uPast = normalizeAnswer(state.pastVal);
+        const uPart = normalizeAnswer(state.partVal);
+        const pastCorrect = q[1].includes(uPast);
+        const partCorrect = q[2].includes(uPart);
+        const isCorrect = !timedOut && pastCorrect && partCorrect;
+
+        if (isCorrect) state.score += 1;
+
+        state.records.push({
+          base: q[0],
+          expectedPast: q[1].join("/"),
+          expectedPart: q[2].join("/"),
+          userPast: uPast || "—",
+          userPart: uPart || "—",
+          correct: isCorrect,
+          timedOut: !!timedOut
+        });
+
+        if (TEACHER_CONFIG.strictExamMode) {
+          feedbackStrip.className = "feedback-strip show " + (timedOut ? "bad" : "neutral");
+          feedbackStrip.textContent = timedOut ? "⏰ Time expired — Recorded" : "✓ Response recorded";
+        } else {
+          if (isCorrect) {
+            feedbackStrip.className = "feedback-strip show ok";
+            feedbackStrip.textContent = "✓ Correct!";
+          } else {
+            feedbackStrip.className = "feedback-strip show bad";
+            feedbackStrip.textContent =
+              (timedOut ? "⏰ Time up — " : "✗ Expected: ") +
+              q[1].join("/") + " / " + q[2].join("/");
+          }
+        }
+
+        const delayMs = TEACHER_CONFIG.strictExamMode ? 420 : 1150;
+        setTimeout(() => {
+          if (!state.isRunning) return;
+          state.index += 1;
+          if (state.index >= state.questions.length) {
+            finishQuiz(false);
+          } else {
+            loadQuestion();
+          }
+        }, delayMs);
+      }
+
+      /* ===================================================================
+       * ZERO-SUGGESTION VIRTUAL KEYBOARD + DESKTOP PHYSICAL KEYBOARD
+       * =================================================================== */
+      function typeCharacter(ch) {
+        if (!state.isRunning || state.isLockedTransition || privacyShield.classList.contains("active")) return;
+        const maxLen = 22;
+        if (state.activeField === "past") {
+          if (state.pastVal.length < maxLen) state.pastVal += ch;
+        } else {
+          if (state.partVal.length < maxLen) state.partVal += ch;
+        }
+        renderFields();
+      }
+
+      function handleBackspace() {
+        if (!state.isRunning || state.isLockedTransition || privacyShield.classList.contains("active")) return;
+        if (state.activeField === "past") {
+          state.pastVal = state.pastVal.slice(0, -1);
+        } else {
+          state.partVal = state.partVal.slice(0, -1);
+        }
+        renderFields();
+      }
+
+      function switchActiveField() {
+        if (!state.isRunning || state.isLockedTransition) return;
+        state.activeField = state.activeField === "past" ? "part" : "past";
+        renderFields();
+      }
+
+      [pastFieldWrap, partFieldWrap].forEach((wrap) => {
+        wrap.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          if (!state.isRunning || state.isLockedTransition) return;
+          state.activeField = wrap.dataset.field;
+          renderFields();
+        });
+      });
+
+      virtualKeyboard.addEventListener("pointerdown", (e) => {
+        const btn = e.target.closest(".kb-key");
+        if (!btn) return;
+        e.preventDefault(); // Prevents mobile focus shifts & blur false positives
+
+        btn.classList.add("pressed");
+        setTimeout(() => btn.classList.remove("pressed"), 110);
+
+        const key = btn.dataset.key;
+        const action = btn.dataset.action;
+
+        if (key !== undefined) {
+          typeCharacter(key);
+        } else if (action === "backspace") {
+          handleBackspace();
+        } else if (action === "switch") {
+          switchActiveField();
+        } else if (action === "submit") {
+          submitCurrentAnswer(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!state.isRunning) return;
+
+        // Block DevTools & Copy/Print shortcuts
+        const k = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          e.key === "PrintScreen" ||
+          ((e.ctrlKey || e.metaKey) && ["c", "v", "x", "u", "p", "s"].includes(k)) ||
+          ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(k))
+        ) {
+          e.preventDefault();
+          if (e.key === "PrintScreen") {
+            registerViolation("Screenshot attempt detected", true);
+          } else {
+            registerViolation("Restricted shortcut blocked", false);
+          }
+          return;
+        }
+
+        if (privacyShield.classList.contains("active")) return;
+
+        if (/^[a-z]$/.test(k) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          typeCharacter(k);
+        } else if (e.key === " ") {
+          e.preventDefault();
+          typeCharacter(" ");
+        } else if (e.key === "Backspace") {
+          e.preventDefault();
+          handleBackspace();
+        } else if (e.key === "Tab" || e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          switchActiveField();
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          submitCurrentAnswer(false);
+        }
+      });
+
+      /* ===================================================================
+       * MULTI-LAYER ANTI-CHEAT PROCTORING SUITE
+       * =================================================================== */
+      function updateWarningUI() {
+        warnCountEl.textContent = state.warnings + "/" + TEACHER_CONFIG.maxWarnings;
+        warnBadge.classList.remove("warn", "danger");
+        if (state.warnings === 1) warnBadge.classList.add("warn");
+        if (state.warnings >= TEACHER_CONFIG.maxWarnings) warnBadge.classList.add("danger");
+      }
+
+      function startAwayTimer() {
+        if (state.awayStartMs === null) {
+          state.awayStartMs = Date.now();
+        }
+      }
+
+      function stopAwayTimer() {
+        if (state.awayStartMs !== null) {
+          state.awayMs += Math.max(0, Date.now() - state.awayStartMs);
+          state.awayStartMs = null;
+        }
+      }
+
+      function registerViolation(reason, showShield) {
+        if (!state.isRunning) return;
+        const now = Date.now();
+        // Debounce twin blur + visibilitychange events within 1.2s
+        if (now - state.lastViolationMs < 1200) return;
+        state.lastViolationMs = now;
+
+        state.warnings += 1;
+        state.violationReasons.push(reason);
+        updateWarningUI();
+
+        if (state.warnings >= TEACHER_CONFIG.maxWarnings) {
+          stopAwayTimer();
+          privacyShield.classList.remove("active");
+          state.terminatedReason = "Terminated (" + reason + ")";
+          finishQuiz(true);
+          return;
+        }
+
+        if (showShield) {
+          shieldTitle.textContent = "Security Warning (" + state.warnings + "/" + TEACHER_CONFIG.maxWarnings + ")";
+          shieldMsg.textContent =
+            reason + ". One more violation will immediately terminate your exam and flag your receipt.";
+          privacyShield.classList.add("active");
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (!state.isRunning) return;
+        if (document.hidden) {
+          startAwayTimer();
+          registerViolation("Tab or app switch detected", true);
+        } else {
+          stopAwayTimer();
+        }
+      });
+
+      window.addEventListener("blur", () => {
+        if (!state.isRunning) return;
+        startAwayTimer();
+        registerViolation("Window lost focus", true);
+      });
+
+      window.addEventListener("focus", () => {
+        if (!state.isRunning) return;
+        stopAwayTimer();
+      });
+
+      document.addEventListener("fullscreenchange", () => {
+        if (!state.isRunning || !state.fullscreenSupported) return;
+        if (!document.fullscreenElement) {
+          registerViolation("Exited fullscreen mode", true);
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (!state.isRunning || !state.initialInnerW || !state.initialInnerH) return;
+        const wDrop = (state.initialInnerW - window.innerWidth) / state.initialInnerW;
+        const hDrop = (state.initialInnerH - window.innerHeight) / state.initialInnerH;
+        const devToolsGap =
+          (window.outerWidth - window.innerWidth > 180) ||
+          (window.outerHeight - window.innerHeight > 220);
+
+        if (wDrop > 0.28 || hDrop > 0.34) {
+          registerViolation("Split-screen or floating window detected", true);
+        } else if (devToolsGap && window.innerWidth > 720) {
+          registerViolation("Browser developer panel detected", true);
+        }
+      });
+
+      resumeExamBtn.addEventListener("click", async () => {
+        stopAwayTimer();
+        privacyShield.classList.remove("active");
+        if (state.fullscreenSupported && !document.fullscreenElement) {
+          await tryEnterFullscreen();
+        }
+      });
+
+      // Block context menu, clipboard, and drag during active exam
+      ["contextmenu", "copy", "cut", "paste", "dragstart"].forEach((evt) => {
+        document.addEventListener(evt, (e) => {
+          if (state.isRunning) e.preventDefault();
+        });
+      });
+
+      /* ===================================================================
+       * FINISH QUIZ, VERIFICATION RECEIPT & PNG RENDERER
+       * =================================================================== */
+      async function finishQuiz(wasTerminated) {
+        state.isRunning = false;
+        clearInterval(state.timerInterval);
+        stopAwayTimer();
+        document.body.classList.remove("exam-active");
+        watermarkLayer.classList.remove("active");
+        privacyShield.classList.remove("active");
+        exitFullscreenSafely();
+
+        const total = state.questions.length;
+        const pct = total > 0 ? Math.round((state.score / total) * 100) : 0;
+        const awaySec = Math.round(state.awayMs / 1000);
+        const avgSec = state.answeredCount > 0
+          ? (state.totalResponseSec / state.answeredCount).toFixed(1)
+          : "0.0";
+
+        const isClean = !wasTerminated && state.warnings === 0 && awaySec === 0;
+        const statusText = wasTerminated
+          ? (state.terminatedReason || "Terminated (Policy Violation)")
+          : (isClean ? "Completed Clean" : "Completed (Flagged)");
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("en-GB", {
+          day: "2-digit", month: "short", year: "numeric"
+        }) + " • " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+        const seed = [
+          state.studentName,
+          TEACHER_CONFIG.courseLabel,
+          state.score + "/" + total,
+          "A" + state.attemptNumber,
+          "W" + state.warnings,
+          "T" + awaySec,
+          dateStr,
+          TEACHER_CONFIG.classPin
+        ].join("|");
+
+        const verifyCode = await computeVerifyCode(seed);
+
+        const summary = {
+          studentName: state.studentName,
+          course: TEACHER_CONFIG.courseLabel,
+          score: state.score,
+          total: total,
+          pct: pct,
+          attemptNumber: state.attemptNumber,
+          warnings: state.warnings,
+          awaySec: awaySec,
+          avgSec: avgSec,
+          isClean: isClean,
+          statusText: statusText,
+          dateStr: dateStr,
+          verifyCode: verifyCode
+        };
+        state.lastResultSummary = summary;
+
+        // Populate Result UI
+        integrityPill.textContent = isClean ? "✓ VERIFIED CLEAN" : "⚠ FLAGGED";
+        integrityPill.className = "integrity-pill " + (isClean ? "clean" : "flagged");
+        finalScoreText.textContent = summary.score + " / " + summary.total;
+        finalPctText.textContent = summary.pct + "% Accuracy";
+        verifyCodeText.textContent = summary.verifyCode;
+        resName.textContent = summary.studentName;
+        resAttempt.textContent = "#" + summary.attemptNumber;
+        resSecurity.textContent = summary.warnings + " / " + summary.awaySec + "s";
+        resSpeed.textContent = summary.avgSec + "s / verb";
+
+        if (TEACHER_CONFIG.strictExamMode) {
+          reviewBox.style.display = "none";
+          strictNote.textContent = "Strict Exam Mode is active: answer keys are hidden to prevent sharing between classmates.";
+        } else {
+          strictNote.textContent = "";
+          reviewBox.style.display = "block";
+          reviewBox.innerHTML = state.records.map((r) => {
+            const badgeColor = r.correct ? "#34d399" : "#fca5a5";
+            return (
+              '<div class="review-item">' +
+              '<div><strong>' + escapeHtml(r.base) + '</strong> → ' +
+              escapeHtml(r.userPast) + ' / ' + escapeHtml(r.userPart) + '</div>' +
+              '<div style="color:' + badgeColor + ';font-weight:700;">' +
+              (r.correct ? "✓" : escapeHtml(r.expectedPast + " / " + r.expectedPart)) +
+              '</div></div>'
+            );
+          }).join("");
+        }
+
+        renderReceiptCanvas(summary);
+        showScreen(resultScreen);
+        silentTeacherSync(summary);
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function renderReceiptCanvas(s) {
+        const W = 720;
+        const H = 900;
+        const scale = 2;
+        receiptCanvas.width = W * scale;
+        receiptCanvas.height = H * scale;
+        const ctx = receiptCanvas.getContext("2d");
+        ctx.scale(scale, scale);
+
+        // Background
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, "#1e293b");
+        bgGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer border card
+        roundRect(ctx, 28, 28, W - 56, H - 56, 26);
+        ctx.fillStyle = "#162033";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#334155";
+        ctx.stroke();
+
+        // Top Accent Bar
+        roundRect(ctx, 28, 28, W - 56, 12, 6);
+        ctx.fillStyle = s.isClean ? "#10b981" : "#ef4444";
+        ctx.fill();
+
+        // Header Text
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "700 20px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText("SPEAKOUT B2 • IRREGULAR VERBS QUIZ", W / 2, 92);
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 34px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText("Official Exam Receipt", W / 2, 136);
+
+        ctx.fillStyle = "#60a5fa";
+        ctx.font = "600 20px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText("By " + TEACHER_CONFIG.authorName, W / 2, 168);
+
+        // Integrity Badge
+        const badgeW = 280;
+        const badgeH = 46;
+        roundRect(ctx, (W - badgeW) / 2, 194, badgeW, badgeH, 23);
+        ctx.fillStyle = s.isClean ? "rgba(16,185,129,0.18)" : "rgba(239,68,68,0.2)";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = s.isClean ? "#10b981" : "#ef4444";
+        ctx.stroke();
+
+        ctx.fillStyle = s.isClean ? "#34d399" : "#fca5a5";
+        ctx.font = "800 20px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText(s.isClean ? "VERIFIED CLEAN" : "FLAGGED SUBMISSION", W / 2, 224);
+
+        // Score Circle / Banner
+        roundRect(ctx, 64, 266, W - 128, 152, 20);
+        ctx.fillStyle = "#0f172a";
+        ctx.fill();
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "900 66px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText(s.score + " / " + s.total, W / 2, 344);
+
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "700 26px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText(s.pct + "% Accuracy", W / 2, 388);
+
+        // Details Table
+        const rows = [
+          ["Student Name", s.studentName],
+          ["Attempt Number", "Attempt #" + s.attemptNumber],
+          ["Date & Time", s.dateStr],
+          ["Exam Status", s.statusText],
+          ["Warnings & Away Time", s.warnings + " warnings • " + s.awaySec + "s away"],
+          ["Average Speed", s.avgSec + " seconds / verb"]
+        ];
+
+        let y = 458;
+        rows.forEach(([label, value], idx) => {
+          if (idx > 0) {
+            ctx.beginPath();
+            ctx.moveTo(74, y - 34);
+            ctx.lineTo(W - 74, y - 34);
+            ctx.strokeStyle = "rgba(51,65,85,0.65)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "600 19px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+          ctx.fillText(label, 74, y);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "700 20px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+          ctx.fillText(String(value).slice(0, 34), W - 74, y);
+          y += 52;
+        });
+
+        // Verification Code Box
+        roundRect(ctx, 64, 756, W - 128, 72, 16);
+        ctx.fillStyle = "rgba(56,189,248,0.1)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(56,189,248,0.45)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "700 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText("SHA-256 VERIFICATION CODE", W / 2, 782);
+
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "800 28px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.fillText(s.verifyCode, W / 2, 814);
+
+        // Footer Signature
+        ctx.fillStyle = "#64748b";
+        ctx.font = "600 15px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText("Designed & Authored by " + TEACHER_CONFIG.authorName, W / 2, 858);
+      }
+
+      function buildTelegramText(s) {
+        return [
+          "📋 " + TEACHER_CONFIG.quizTitle,
+          "By " + TEACHER_CONFIG.authorName,
+          "──────────────",
+          "👤 Student: " + s.studentName,
+          "🏆 Score: " + s.score + "/" + s.total + " (" + s.pct + "%)",
+          "🔢 Attempt: #" + s.attemptNumber,
+          "🛡️ Status: " + (s.isClean ? "VERIFIED CLEAN" : "FLAGGED") + " (" + s.warnings + " warn, " + s.awaySec + "s away)",
+          "⏱ Avg Speed: " + s.avgSec + "s/verb",
+          "🕒 Time: " + s.dateStr,
+          "🔐 Code: " + s.verifyCode
+        ].join("\n");
+      }
+
+      function triggerDownloadPng() {
+        const s = state.lastResultSummary;
+        if (!s) return;
+        const safeName = s.studentName.replace(/[^a-zA-Z0-9_-]+/g, "_");
+        const link = document.createElement("a");
+        link.download = "Speakout_B2_Quiz_" + safeName + "_" + s.verifyCode.replace("#", "") + ".png";
+        link.href = receiptCanvas.toDataURL("image/png");
+        link.click();
+      }
+
+      function openTelegramShareUrl(s) {
+        const text = buildTelegramText(s);
+        const url = "https://t.me/share/url?url=" + encodeURIComponent(" ") + "&text=" + encodeURIComponent(text);
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      sharePngTelegramBtn.addEventListener("click", async () => {
+        const s = state.lastResultSummary;
+        if (!s) return;
+        const text = buildTelegramText(s);
+
+        try {
+          const blob = await new Promise((res) => receiptCanvas.toBlob(res, "image/png"));
+          if (blob && navigator.canShare) {
+            const file = new File([blob], "Speakout_B2_Receipt_" + s.verifyCode.replace("#", "") + ".png", {
+              type: "image/png"
+            });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: TEACHER_CONFIG.quizTitle,
+                text: text,
+                files: [file]
+              });
+              return;
+            }
+          }
+        } catch (_) {}
+
+        // Fallback: download PNG and open Telegram share sheet
+        triggerDownloadPng();
+        openTelegramShareUrl(s);
+      });
+
+      shareTextTelegramBtn.addEventListener("click", () => {
+        if (!state.lastResultSummary) return;
+        openTelegramShareUrl(state.lastResultSummary);
+      });
+
+      downloadPngBtn.addEventListener("click", triggerDownloadPng);
+
+      retakeBtn.addEventListener("click", async () => {
+        await initStartScreen();
+        showScreen(startScreen);
+      });
+
+      /* ===================================================================
+       * OPTIONAL SILENT LOGGING (Google Sheets / Telegram Bot)
+       * =================================================================== */
+      function silentTeacherSync(s) {
+        syncStatus.textContent = "";
+        if (TEACHER_CONFIG.googleSheetsWebhookUrl) {
+          fetch(TEACHER_CONFIG.googleSheetsWebhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(s)
+          }).then(() => {
+            syncStatus.textContent = "Result synced automatically.";
+          }).catch(() => {});
+        }
+
+        if (TEACHER_CONFIG.telegramBotToken && TEACHER_CONFIG.telegramChatId) {
+          const url = "https://api.telegram.org/bot" + TEACHER_CONFIG.telegramBotToken + "/sendMessage";
+          fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: TEACHER_CONFIG.telegramChatId,
+              text: buildTelegramText(s)
+            })
+          }).catch(() => {});
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      initStartScreen();
+    })();
+  </script>
+</body>
+</html>
